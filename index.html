@@ -366,15 +366,15 @@
             </select>
             <label for="capo-fret" class="text-xs font-semibold text-muted">카포</label>
             <select id="capo-fret" onchange="calcCapo()" class="border border-line rounded-lg px-2 py-1 text-xs font-bold bg-slate-50">
-              <option value="0">0 (노카포) selected</option><option value="1">1프렛</option><option value="2">2프렛</option>
+              <option value="0" selected>0 (노카포)</option><option value="1">1프렛</option><option value="2">2프렛</option>
               <option value="3">3프렛</option><option value="4">4프렛</option><option value="5">5프렛</option>
               <option value="6">6프렛</option><option value="7">7프렛</option><option value="8">8프렛</option>
             </select>
           </div>
           <div class="text-xs flex items-center gap-2 flex-wrap">
-            <span>실제 Key: <strong id="capo-real-key" class="text-sm font-black text-elec">Bb</strong></span>
+            <span>실제 Key: <strong id="capo-real-key" class="text-sm font-black text-elec">G</strong></span>
             <span class="text-slate-300">|</span>
-            <span>4현 베이스: <strong id="capo-bass-note" class="text-xs font-black text-bass">4현(E) 6프렛 · 3현(A) 1프렛</strong></span>
+            <span>4현 베이스: <strong id="capo-bass-note" class="text-xs font-black text-bass">4현(E) 3프렛 · 3현(A) 10프렛</strong></span>
           </div>
         </div>
 
@@ -1149,6 +1149,10 @@
       const notes = document.getElementById("extra-notes").value.trim();
       const secondBassOn = document.getElementById("second-bass-toggle").checked;
       const bpmVal = document.getElementById("delay-bpm").value;
+      const capoShape = document.getElementById("capo-shape").value;
+      const capoFret = parseInt(document.getElementById("capo-fret").value, 10) || 0;
+      const capoRealKey = document.getElementById("capo-real-key").textContent.trim();
+      const capoBassNote = document.getElementById("capo-bass-note").textContent.trim();
       const audioFile = document.getElementById("audio-file").files[0];
       const sheetFile = document.getElementById("sheet-file").files[0];
 
@@ -1183,6 +1187,10 @@
           ? "일렉기타"
           : (state.instrument === "bass" ? "베이스기타" : "일렉기타 + 베이스기타 합주 시너지");
 
+        const capoInfoText = capoFret === 0
+          ? `0프렛(노카포), 선택 코드폼 ${capoShape}, 기준 Key ${capoRealKey} (4현 베이스 참고: ${capoBassNote})`
+          : `${capoFret}프렛 카포, 코드폼 ${capoShape} → 실제 연주 Key ${capoRealKey} (4현 베이스 참고: ${capoBassNote})`;
+
         const elecGearBlock = `
 [일렉기타 장비 정보]
 - 기타 1: ${state.gear.guitar1}
@@ -1211,13 +1219,14 @@
 [출력 지시]: ${modeInstruction}
 [뷰 모드]: ${state.viewMode}
 [기준 BPM(사용자 입력/참고)]: ${bpmVal} BPM
+[카포/실제 Key 정보]: ${capoInfoText}
 [곡 제목/아티스트]: ${songTitle || "첨부 자료 기반 분석"}
 [YouTube 링크]: ${validYtUrl || "없음"}
 
 ${gearSection}
 
 [추가 메모 및 카피 요청]:
-${notes || "6단계 전 항목을 선택된 모드에 맞춰 실전 연주 위주로 작성하되, 불확실한 카피/프렛은 [불확실/추측]으로 표시해 주세요."}
+${notes || "6단계 전 항목을 선택된 모드와 카포/Key 정보에 맞춰 실전 연주 위주로 작성하되, 불확실한 카피/프렛은 [불확실/추측]으로 표시해 주세요."}
 `.trim();
 
         parts.push({ text: promptText });
