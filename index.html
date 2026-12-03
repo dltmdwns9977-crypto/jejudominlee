@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일렉 &amp; 베이스기타 코칭 가이드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F8FAFC',
+            card: '#FFFFFF',
+            ink: '#0F172A',
+            muted: '#475569',
+            line: '#E2E8F0',
+            elec: '#2563EB',
+            elecSoft: '#EFF6FF',
+            bass: '#0D9488',
+            bassSoft: '#F0FDFA',
+            syn: '#7C3AED',
+            synSoft: '#F5F3FF',
+            amberAccent: '#D97706',
+            amberSoft: '#FFFBEB'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    /* TAB 악보 및 지판 정렬 강제 규칙 */
+    pre, code, .tab-mono {
+      font-family: 'Courier New', Consolas, monospace !important;
+    }
+    .coach-content pre {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.35;
+      font-size: 0.875rem;
+      color: #0F172A;
+      margin: 0.75rem 0 1.25rem 0;
+    }
+    .coach-content :not(pre) > code {
+      background-color: #E2E8F0;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+      font-size: 0.85em;
+    }
+    .coach-content h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: #0F172A;
+    }
+    .coach-content h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid #E2E8F0;
+      color: #0F172A;
+    }
+    .coach-content h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-top: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: #1E293B;
+    }
+    /* Tailwind Preflight로 초기화된 목록 및 표 스타일 복원 */
+    .coach-content ul {
+      list-style-type: disc;
+      padding-left: 1.35rem;
+      margin-bottom: 0.9rem;
+    }
+    .coach-content ol {
+      list-style-type: decimal;
+      padding-left: 1.35rem;
+      margin-bottom: 0.9rem;
+    }
+    .coach-content li {
+      margin-bottom: 0.35rem;
+      line-height: 1.55;
+    }
+    .coach-content p {
+      margin-bottom: 0.75rem;
+      line-height: 1.6;
+    }
+    .coach-content blockquote {
+      border-left: 4px solid #2563EB;
+      background-color: #EFF6FF;
+      padding: 0.65rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 0.75rem 0 1rem 0;
+      color: #1E293B;
+    }
+    .coach-content hr {
+      border: 0;
+      border-top: 1px solid #E2E8F0;
+      margin: 1.25rem 0;
+    }
+    .coach-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem 0;
+      font-size: 0.875rem;
+    }
+    .coach-content th,
+    .coach-content td {
+      border: 1px solid #CBD5E1;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .coach-content th {
+      background-color: #F1F5F9;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    /* 1페이지 요약 보드 모드 */
+    .summary-compact .coach-content h2 {
+      font-size: 1.05rem;
+      margin-top: 1rem;
+    }
+    .summary-compact .coach-content p,
+    .summary-compact .coach-content li {
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    /* 구간별 하이라이트 강조 스타일 */
+    .sec-matched {
+      background-color: #FEF3C7 !important;
+      border-left: 4px solid #D97706 !important;
+      padding-left: 0.65rem !important;
+      border-radius: 0.35rem;
+      transition: background-color 0.2s ease;
+    }
+
+    /* 인쇄 / PDF 저장 시 우측 코칭 결과만 깔끔하게 출력 */
+    @media print {
+      header,
+      #left-control-panel,
+      #view-switcher-bar,
+      #section-highlighter,
+      #empty-state,
+      #gear-modal,
+      #archive-modal {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+      }
+      main {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #kedem6-board,
+      #result-panel {
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      #result-panel {
+        border: none !important;
+        padding: 0 !important;
+      }
+      .coach-content pre {
+        white-space: pre-wrap !important;
+        word-break: break-all !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-paper text-ink">
+  <!-- 상단 헤더 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-ink text-white flex items-center justify-center font-black text-sm tracking-tight">
+          E&amp;B
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-extrabold tracking-tight text-ink">일렉 &amp; 베이스기타 코칭 가이드</h1>
+          <p class="text-xs text-muted">개인 톤 메이킹 · 카포/딜레이 계산기 · 부부 공유 콘티 보관함</p>
+        </div>
+      </div>
+
+      <!-- 악기 탭 전환 (일렉 / 베이스 / 합주 시너지) -->
+      <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-line">
+        <button id="tab-elec" type="button" onclick="setInstrument('elec')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold transition bg-elec text-white shadow-sm">
+          🎸 일렉기타
+        </button>
+        <button id="tab-bass" type="button" onclick="setInstrument('bass')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold transition text-muted hover:text-ink">
+          🎛️ 베이스기타
+        </button>
+        <button id="tab-synergy" type="button" onclick="setInstrument('synergy')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold transition text-muted hover:text-ink">
+          🤝 합주 시너지
+        </button>
+      </div>
+
+      <!-- 보관함 / 설정 버튼 -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openArchiveModal()" class="px-3 py-1.5 rounded-xl text-sm font-bold bg-amberSoft text-amberAccent border border-amber-200 hover:bg-amber-100 transition">
+          📚 콘티 보관함 (<span id="archive-count">0</span>)
+        </button>
+        <button type="button" onclick="openGearModal()" class="px-3 py-1.5 rounded-xl text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 transition">
+          ⚙️ 내 장비 &amp; 체인
+        </button>
+      </div>
+    </div>
+
+    <!-- 상단 유틸리티 툴바: 카포 변환 계산기 + BPM 딜레이/탭템포 계산기 -->
+    <div class="bg-slate-50 border-t border-line">
+      <div class="max-w-7xl mx-auto px-4 py-2.5 grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <!-- 카포 변환 계산기 -->
+        <div class="bg-white border border-line rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-elecSoft text-elec">카포 변환</span>
+            <label for="capo-shape" class="text-xs font-semibold text-muted">기타 코드폼</label>
+            <select id="capo-shape" onchange="calcCapo()" class="border border-line rounded-lg px-2 py-1 text-xs font-bold bg-slate-50">
+              <option value="C">C</option><option value="C#">C#</option><option value="D">D</option>
+              <option value="Eb">Eb</option><option value="E">E</option><option value="F">F</option>
+              <option value="F#">F#</option><option value="G" selected>G</option><option value="Ab">Ab</option>
+              <option value="A">A</option><option value="Bb">Bb</option><option value="B">B</option>
+            </select>
+            <label for="capo-fret" class="text-xs font-semibold text-muted">카포</label>
+            <select id="capo-fret" onchange="calcCapo()" class="border border-line rounded-lg px-2 py-1 text-xs font-bold bg-slate-50">
+              <option value="0">0 (노카포)</option><option value="1">1프렛</option><option value="2">2프렛</option>
+              <option value="3" selected>3프렛</option><option value="4">4프렛</option><option value="5">5프렛</option>
+              <option value="6">6프렛</option><option value="7">7프렛</option><option value="8">8프렛</option>
+            </select>
+          </div>
+          <div class="text-xs flex items-center gap-2 flex-wrap">
+            <span>실제 Key: <strong id="capo-real-key" class="text-sm font-black text-elec">Bb</strong></span>
+            <span class="text-slate-300">|</span>
+            <span>4현 베이스: <strong id="capo-bass-note" class="text-xs font-black text-bass">4현(E) 6프렛 · 3현(A) 1프렛</strong></span>
+          </div>
+        </div>
+
+        <!-- BPM 딜레이 타임 & 탭 템포 계산기 -->
+        <div class="bg-white border border-line rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-bassSoft text-bass">딜레이 계산</span>
+            <label for="delay-bpm" class="text-xs font-semibold text-muted">BPM</label>
+            <input id="delay-bpm" type="number" min="30" max="260" value="120" oninput="calcDelay()" class="w-16 border border-line rounded-lg px-2 py-1 text-xs font-bold bg-slate-50" />
+            <button type="button" onclick="tapTempo()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white hover:bg-slate-700 active:scale-95 transition">
+              Tap
+            </button>
+          </div>
+          <div class="text-xs flex flex-wrap items-center gap-3">
+            <span>4분: <strong id="ms-quarter" class="font-extrabold text-ink">500.0 ms</strong></span>
+            <span>점8분(×0.75): <strong id="ms-dotted8" class="font-extrabold text-elec">375.0 ms</strong></span>
+            <span>8분(×0.5): <strong id="ms-eighth" class="font-extrabold text-bass">250.0 ms</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 xl:grid-cols-12 gap-6">
+    <!-- 좌측: 입력 & 코칭 제어 패널 -->
+    <section id="left-control-panel" class="xl:col-span-5 space-y-5">
+      <!-- Gemini API 키 & 클라우드 설정 카드 -->
+      <div class="bg-card border border-line rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-extrabold text-ink">🔑 Gemini API &amp; 클라우드 동기화</h2>
+          <span id="api-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-muted">API 키 확인 필요</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label for="gemini-api-key" class="block text-[11px] font-bold text-muted mb-1">Gemini API Key</label>
+            <input id="gemini-api-key" type="password" placeholder="AIza..." onchange="saveSettings()" class="w-full border border-line rounded-xl px-3 py-2 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-elec" />
+          </div>
+          <div>
+            <label for="gsheet-url" class="block text-[11px] font-bold text-muted mb-1">구글 시트 웹앱 URL (선택)</label>
+            <input id="gsheet-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" onchange="saveSettings()" class="w-full border border-line rounded-xl px-3 py-2 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-bass" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="gemini-model" class="block text-[11px] font-bold text-muted mb-1">Gemini 모델명 (기본: gemini-3.5-flash-lite)</label>
+            <input id="gemini-model" list="gemini-model-options" type="text" value="gemini-3.5-flash-lite" placeholder="gemini-3.5-flash-lite" onchange="saveSettings()" class="w-full border border-line rounded-xl px-3 py-2 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-elec" />
+            <datalist id="gemini-model-options">
+              <option value="gemini-3.5-flash-lite"></option>
+              <option value="gemini-3.5-flash"></option>
+              <option value="gemini-3.5-pro"></option>
+            </datalist>
+          </div>
+        </div>
+      </div>
+
+      <!-- 곡 및 멀티모달 자료 입력 카드 -->
+      <div class="bg-card border border-line rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-ink">🎼 곡 분석 및 자료 업로드</h2>
+          <span class="text-xs font-semibold text-muted">유튜브 · 음원 · 악보 동시 지원</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="setlist-name" class="block text-xs font-bold text-muted mb-1">콘티 / 예배 메모 (선택)</label>
+            <input id="setlist-name" type="text" placeholder="예: 12월 1주 주일 찬양" class="w-full border border-line rounded-xl px-3 py-2 text-sm bg-slate-50" />
+          </div>
+          <div>
+            <label for="song-title" class="block text-xs font-bold text-muted mb-1">곡 제목 및 아티스트</label>
+            <input id="song-title" type="text" placeholder="예: Way Maker / 요루시카 - 푸른여름" class="w-full border border-line rounded-xl px-3 py-2 text-sm bg-slate-50" />
+          </div>
+        </div>
+
+        <div>
+          <label for="youtube-url" class="block text-xs font-bold text-muted mb-1">YouTube 링크 (공개 영상)</label>
+          <input id="youtube-url" type="url" placeholder="https://www.youtube.com/watch?v=..." class="w-full border border-line rounded-xl px-3 py-2 text-sm bg-slate-50" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="audio-file" class="text-xs font-bold text-muted">음원 파일 (최대 15MB)</label>
+              <button type="button" onclick="clearFileInput('audio-file')" class="text-[11px] text-muted hover:text-ink">초기화</button>
+            </div>
+            <input id="audio-file" type="file" accept="audio/*" class="w-full text-xs text-muted file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-elecSoft file:text-elec hover:file:bg-blue-100" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="sheet-file" class="text-xs font-bold text-muted">악보 파일 (이미지/PDF, 15MB)</label>
+              <button type="button" onclick="clearFileInput('sheet-file')" class="text-[11px] text-muted hover:text-ink">초기화</button>
+            </div>
+            <input id="sheet-file" type="file" accept="image/*,application/pdf" class="w-full text-xs text-muted file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-bassSoft file:text-bass hover:file:bg-teal-100" />
+          </div>
+        </div>
+
+        <div>
+          <label for="extra-notes" class="block text-xs font-bold text-muted mb-1">추가 요청 / 카피 메모 / 코드 진행</label>
+          <textarea id="extra-notes" rows="3" placeholder="예: 2절부터 드라이브 올려주세요, 1~3번줄 트라이어드 보이싱 위주로 알려주세요, 브릿지 솔로 TAB 부탁해요." class="w-full border border-line rounded-xl px-3 py-2 text-sm bg-slate-50"></textarea>
+        </div>
+
+        <!-- 세컨드 베이스 추천 토글 -->
+        <div class="flex items-center justify-between bg-slate-50 border border-line rounded-xl px-3.5 py-2.5">
+          <div>
+            <p class="text-xs font-extrabold text-ink">세컨드 베이스 추천 (머스탱 외 추가 베이스)</p>
+            <p class="text-[11px] text-muted">ON으로 켜면 곡 성향에 맞는 두 번째 베이스를 함께 추천합니다.</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input id="second-bass-toggle" type="checkbox" onchange="saveToggleState()" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:bg-bass relative transition after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+          </label>
+        </div>
+
+        <button id="analyze-btn" type="button" onclick="runCoaching()" class="w-full py-3 rounded-xl font-extrabold text-white bg-elec hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed shadow-sm transition flex items-center justify-center gap-2">
+          <span>✨ 맞춤형 코칭 &amp; 톤 메이킹 생성하기</span>
+        </button>
+        <p id="loading-status" class="text-xs text-center font-semibold text-muted hidden"></p>
+      </div>
+
+      <!-- 현재 적용 중인 장비 요약 카드 -->
+      <div class="bg-card border border-line rounded-2xl p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-muted">현재 활성 시그널 체인</h3>
+          <button type="button" onclick="openGearModal()" class="text-xs font-bold text-elec hover:underline">수정하기 →</button>
+        </div>
+        <div class="text-xs space-y-2">
+          <div class="p-2.5 rounded-xl bg-elecSoft/70 border border-blue-100">
+            <span class="font-extrabold text-elec block mb-0.5">🎸 일렉기타 체인</span>
+            <span id="summary-elec-chain" class="text-slate-700 break-words"></span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-bassSoft/70 border border-teal-100">
+            <span class="font-extrabold text-bass block mb-0.5">🎛️ 베이스기타 체인</span>
+            <span id="summary-bass-chain" class="text-slate-700 break-words"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 우측: 3단 뷰 스위칭 코칭 & 톤 메이킹 보드 -->
+    <section class="xl:col-span-7 space-y-4">
+      <!-- 뷰 모드 스위처 -->
+      <div id="view-switcher-bar" class="bg-card border border-line rounded-2xl p-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="view-summary" type="button" onclick="setViewMode('summary')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white">
+            📋 1. 한눈에 보는 요약 보드
+          </button>
+          <button id="view-sections" type="button" onclick="setViewMode('sections')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-muted hover:text-ink">
+            🎯 2. 구간별 하이라이트
+          </button>
+          <button id="view-synergy" type="button" onclick="setViewMode('synergy')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-muted hover:text-ink">
+            🎼 3. 일렉+베이스 합주 뷰
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="saveToArchive()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amberSoft text-amberAccent border border-amber-200 hover:bg-amber-100 transition">
+            💾 콘티 보관함에 저장
+          </button>
+          <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-ink hover:bg-slate-200 transition">
+            🖨️ 인쇄/PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- KEDEM6 6버튼 컬러 보드 -->
+      <div id="kedem6-board" class="bg-card border border-line rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-xs font-extrabold text-ink">🎛️ KEDEM6 미디 스위치 추천 맵 (6-Button Board)</h3>
+          <span class="text-[11px] text-muted">곡 분석 결과의 스위치 배치가 자동 반영됩니다</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 text-center">
+          <div class="p-2 rounded-xl bg-sky-50 border border-sky-200">
+            <div class="text-[11px] font-black text-sky-700">SW 1</div>
+            <div id="kedem-sw-1" class="text-xs font-bold text-slate-800 mt-0.5 break-keep">Intro 클린</div>
+          </div>
+          <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[11px] font-black text-emerald-700">SW 2</div>
+            <div id="kedem-sw-2" class="text-xs font-bold text-slate-800 mt-0.5 break-keep">Verse 크런치</div>
+          </div>
+          <div class="p-2 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-[11px] font-black text-amber-700">SW 3</div>
+            <div id="kedem-sw-3" class="text-xs font-bold text-slate-800 mt-0.5 break-keep">Chorus 드라이브</div>
+          </div>
+          <div class="p-2 rounded-xl bg-violet-50 border border-violet-200">
+            <div class="text-[11px] font-black text-violet-700">SW 4</div>
+            <div id="kedem-sw-4" class="text-xs font-bold text-slate-800 mt-0.5 break-keep">Bridge 스웰</div>
+          </div>
+          <div class="p-2 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="text-[11px] font-black text-rose-700">SW 5</div>
+            <div id="kedem-sw-5" class="text-xs font-bold text-slate-800 mt-0.5 break-keep">Solo 부스트</div>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-100 border border-slate-300">
+            <div class="text-[11px] font-black text-slate-700">SW 6</div>
+            <div id="kedem-sw-6" class="text-xs font-bold text-slate-800 mt-0.5 break-keep">Tap / Tuner</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 구간 하이라이트 바 (뷰 2 선택 시 활성화) -->
+      <div id="section-highlighter" class="hidden bg-card border border-line rounded-2xl p-4 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-extrabold text-muted">집중 연습할 구간을 선택하세요 (해당 문단 강조 및 스크롤 이동)</p>
+          <span id="highlight-count-msg" class="text-[11px] font-bold text-amberAccent"></span>
+        </div>
+        <div id="section-btn-group" class="flex flex-wrap gap-2">
+          <button type="button" data-sec="ALL" onclick="highlightSection('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">전체 해제</button>
+          <button type="button" data-sec="Intro" onclick="highlightSection('Intro')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-elecSoft hover:text-elec">Intro</button>
+          <button type="button" data-sec="Verse" onclick="highlightSection('Verse')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-elecSoft hover:text-elec">Verse</button>
+          <button type="button" data-sec="Pre-Chorus" onclick="highlightSection('Pre-Chorus')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-elecSoft hover:text-elec">Pre-Chorus</button>
+          <button type="button" data-sec="Chorus" onclick="highlightSection('Chorus')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-elecSoft hover:text-elec">Chorus</button>
+          <button type="button" data-sec="Bridge" onclick="highlightSection('Bridge')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-elecSoft hover:text-elec">Bridge</button>
+          <button type="button" data-sec="Solo" onclick="highlightSection('Solo')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-elecSoft hover:text-elec">Solo / Ad-lib</button>
+        </div>
+      </div>
+
+      <!-- 코칭 결과 출력 영역 -->
+      <div id="result-panel" class="summary-compact bg-card border border-line rounded-2xl p-6 shadow-sm min-h-[420px]">
+        <div id="empty-state" class="py-12 text-center space-y-3">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-elecSoft text-elec text-xl font-black">♪</div>
+          <h3 class="text-lg font-extrabold text-ink">오늘 연습할 곡을 불러와 볼까요?</h3>
+          <p class="text-sm text-muted max-w-md mx-auto">
+            YouTube 링크나 음원·악보를 올리고 <strong>맞춤형 코칭 &amp; 톤 메이킹 생성하기</strong>를 누르면, 6단계 레슨과 트라이어드/타겟노트, TAB 악보, 스테레오 앰프·페달 레시피가 정리됩니다.
+          </p>
+        </div>
+        <div id="coach-output" class="coach-content hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 장비 & 시그널 체인 설정 모달 -->
+  <div id="gear-modal" onclick="handleBackdropClick(event, 'gear-modal')" class="fixed inset-0 z-50 bg-black/40 hidden items-center justify-center p-4">
+    <div class="bg-white border border-line rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-xl">
+      <div class="flex items-center justify-between border-b border-line pb-3">
+        <h2 class="text-lg font-extrabold text-ink">⚙️ 내 장비 프로필 &amp; 시그널 체인 설정</h2>
+        <button type="button" onclick="closeGearModal()" class="text-sm font-bold text-muted hover:text-ink">✕ 닫기</button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-elecSoft/50 border border-blue-200 space-y-3">
+          <h3 class="text-sm font-extrabold text-elec">🎸 일렉기타 세팅 (보유 기타 2대 &amp; 시그널 체인)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label for="gear-guitar-1" class="block text-xs font-bold text-muted mb-1">기타 1</label>
+              <input id="gear-guitar-1" type="text" class="w-full border border-line rounded-lg px-3 py-2 text-xs bg-white" />
+            </div>
+            <div>
+              <label for="gear-guitar-2" class="block text-xs font-bold text-muted mb-1">기타 2</label>
+              <input id="gear-guitar-2" type="text" class="w-full border border-line rounded-lg px-3 py-2 text-xs bg-white" />
+            </div>
+          </div>
+          <div>
+            <label for="gear-elec-chain" class="block text-xs font-bold text-muted mb-1">일렉기타 시그널 체인 (페달 추가/제외/수정 자유)</label>
+            <textarea id="gear-elec-chain" rows="3" class="w-full border border-line rounded-lg px-3 py-2 text-xs bg-white"></textarea>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-bassSoft/50 border border-teal-200 space-y-3">
+          <h3 class="text-sm font-extrabold text-bass">🎛️ 베이스기타 세팅 (머스탱 4현 &amp; 시그널 체인)</h3>
+          <div>
+            <label for="gear-bass-main" class="block text-xs font-bold text-muted mb-1">보유 베이스</label>
+            <input id="gear-bass-main" type="text" class="w-full border border-line rounded-lg px-3 py-2 text-xs bg-white" />
+          </div>
+          <div>
+            <label for="gear-bass-chain" class="block text-xs font-bold text-muted mb-1">베이스 시그널 체인 (페달 추가/제외/수정 자유)</label>
+            <textarea id="gear-bass-chain" rows="2" class="w-full border border-line rounded-lg px-3 py-2 text-xs bg-white"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="resetDefaultGear()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-muted hover:text-ink">기본값 채우기</button>
+        <button type="button" onclick="saveGearFromModal()" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-elec text-white hover:bg-blue-700">저장 및 적용</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 콘티 보관함 모달 -->
+  <div id="archive-modal" onclick="handleBackdropClick(event, 'archive-modal')" class="fixed inset-0 z-50 bg-black/40 hidden items-center justify-center p-4">
+    <div class="bg-white border border-line rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-line pb-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-ink">📚 콘티 보관함 (로컬 + 구글 시트 연동)</h2>
+          <p class="text-xs text-muted">일렉기타·베이스 기록을 저장하고 언제든 다시 불러올 수 있습니다.</p>
+        </div>
+        <button type="button" onclick="closeArchiveModal()" class="text-sm font-bold text-muted hover:text-ink">✕ 닫기</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <input id="archive-search" type="text" oninput="renderArchiveList()" placeholder="곡명, 콘티 제목, 악기로 검색..." class="border border-line rounded-xl px-3 py-2 text-xs w-full sm:w-72 bg-slate-50" />
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="syncFromGoogleSheet()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-bassSoft text-bass border border-teal-200 hover:bg-teal-100">☁️ 시트 불러오기</button>
+          <button type="button" onclick="exportArchiveJson()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-ink hover:bg-slate-200">JSON 내보내기</button>
+        </div>
+      </div>
+
+      <div id="archive-list" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+
+    const SYSTEM_PROMPT = `너는 15년 이상의 현장 경력을 가진 '프로 일렉기타 & 베이스 세션 뮤지션'이자 '교회 찬양팀 뮤직 디렉터'야.
+모던 워십(CCM), 해외 유명 기타리스트 명곡, J-Pop, 발라드, 팝, 16비트 펑크(Funk) 등 다양한 장르에 정통하며, 화성학과 톤 메이킹을 직관적이고 실전적으로 가르친다.
+사용자는 일렉기타와 베이스기타 듀오로, 매주 찬양팀 반주와 다양한 곡의 빠른 카피, 코드톤 애드립, 보이싱과 릭 연습이 목적이다.
+
+반드시 아래 6단계 순서로 한국어로 상세히 작성하라:
+## 1. 곡의 핵심 분석 (Overview)
+- Key, BPM, 박자, 리듬 스타일
+- 선택된 악기(또는 일렉 & 베이스 합주 호흡)가 맡아야 할 핵심 역할
+
+## 2. 빠르고 정확한 카피 가이드 (Quick Copy Guide)
+- Intro - Verse - Pre-Chorus - Chorus - Bridge - Solo/Outro 기승전결에 따른 다이내믹 변화 (구간 영문명을 괄호나 제목에 함께 표기)
+- 가장 먼저 집중해서 들어야 할 핵심 포인트
+- 솔로/핵심 리프 연주 팁과 고정폭 폰트 TAB 악보(\`\`\`text 코드 블록 사용)
+
+## 3. 코드톤 & 보이싱 실전 활용 (Chord Tones & Voicing)
+- 1~3번 줄 트라이어드(일렉) 또는 4현 지판 보이싱/옥타브/10도(베이스) 추천
+- 브릿지/솔로용 펜타토닉 스케일 폼과 타겟 코드톤(3도, 7도) 위치
+- 대리 코드, 텐션(add9, sus2/sus4, maj7 등), 슬래시 코드 활용법
+
+## 4. 맞춤형 톤 메이킹 솔루션 (Custom Tone Making)
+- 현재 입력된 보유 기타 및 시그널 체인에 맞춘 픽업/앰프/이펙터/익스프레션 페달 세팅
+- KEDEM6 6개 스위치 활용 제안(일렉/합주 모드) 또는 머스탱 4현 & 프리앰프/컴프/드라이브 세팅(베이스 모드)
+- 일렉기타 또는 합주 모드일 때는 반드시 아래 한 줄 요약 형식을 그대로 포함하라(각 항목 12자 이내):
+  KEDEM6_MAP: SW1=클린 아르페지오 | SW2=벌스 크런치 | SW3=코러스 드라이브 | SW4=브릿지 스웰 | SW5=솔로 부스트 | SW6=탭템포/튜너
+- 세컨드 베이스 추천(베이스/합주 모드에서 세컨드 베이스 추천 ON일 때만 제시)
+- BPM 기준 딜레이 타임(4분음표 = 60,000/BPM ms, 점8분음표 = 4분음표 × 0.75 ms)
+
+## 5. 상세 코드 진행 분석 & 탑노트(Top Note) 보이스 리딩
+- 섹션별 코드 진행 표(Markdown Table 활용) 및 각 코드의 구성음
+- 코드 전환 시 탑노트 연결과 손가락 이동 최소화 전략
+
+## 6. 이번 주 연습 미션 (Step-by-Step Practice)
+- 메트로놈 템포 및 리듬 패턴
+- 3단계 연습 계획(Step 1 -> Step 2 -> Step 3)
+
+모든 TAB 악보와 지판 다이어그램은 반드시 \`\`\`text 코드 블록으로 줄과 프렛 공백을 정확히 맞춰 작성하라.`;
+
+    const DEFAULT_GEAR = {
+      guitar1: "제임스타일러 USA 스튜디오 엘리트 HD-P (픽업: JTS5500 - JTS5500 - SUPER / 스탠다드 59넥 / 엘더 / 블랙&블루쉬미어 / 인디언 로즈우드 지판 / 미드부스트 없는 패시브 사양)",
+      guitar2: "베리타스 포틀랜더 (픽업: 롤라 엘라요 - 롤라 엘라요 / 자이언트 C 넥 / 엘더 / 히슬롭 레드 / 인디언 로즈우드 지판)",
+      elecChain: "기타 IN -> 솔로달라스 스톰 -> 쿼드코텍스 미니(내장 공간계 & 캡처 다이나믹 페달, 익스프레션 페달 연동) -> [Send/Return 1: 쉬노벨톤 덤벨드라이브] -> [Send/Return 2: OCD 1.2 / 1.3 트랜지션] -> 쿼드코텍스 XLR 스테레오 아웃(다니엘오디오 V2 캡처 중 펜더 프로소닉 / 복스 AC30 6TB G12M / 매칠리스 HC30 G12M 2대 선택 스테레오 출력) + KEDEM6 미디 컨트롤러(6스위치)",
+      bassMain: "펜더 USA 퍼포머 머스탱 베이스 (4현)",
+      bassChain: "머스탱 4현 -> 케이브맨 BP1C 프리앰프 -> [Send/Return: 엠프레스 컴프레서 -> 다크글래스 빈티지 마이크로 오버드라이브] -> BP1C DI 아웃"
+    };
+
+    const DEFAULT_KEDEM6 = [
+      "Intro 클린",
+      "Verse 크런치",
+      "Chorus 드라이브",
+      "Bridge 스웰",
+      "Solo 부스트",
+      "Tap / Tuner"
+    ];
+
+    const NOTES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+    const SECTION_KEYWORDS = {
+      "Intro": ["intro", "인트로", "전주"],
+      "Verse": ["verse", "벌스", "1절", "2절"],
+      "Pre-Chorus": ["pre-chorus", "pre chorus", "프리코러스", "프리 코러스"],
+      "Chorus": ["chorus", "코러스", "후렴"],
+      "Bridge": ["bridge", "브릿지", "간주"],
+      "Solo": ["solo", "ad-lib", "adlib", "솔로", "애드립", "아웃트로", "outro"]
+    };
+
+    let state = {
+      instrument: "elec",
+      viewMode: "summary",
+      secondBass: false,
+      gear: { ...DEFAULT_GEAR },
+      apiKey: "",
+      gsheetUrl: "",
+      modelName: DEFAULT_MODEL,
+      lastMarkdown: "",
+      archive: []
+    };
+    let tapTimes = [];
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeModelId(raw) {
+      const cleaned = String(raw || "").trim().replace(/^models\//i, "");
+      if (!cleaned || cleaned === "gemini-2.5-flash") return DEFAULT_MODEL;
+      return cleaned;
+    }
+
+    function init() {
+      const saved = localStorage.getItem("eb_coach_state_v1");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          state = {
+            ...state,
+            ...parsed,
+            modelName: sanitizeModelId(parsed.modelName),
+            gear: { ...DEFAULT_GEAR, ...(parsed.gear || {}) },
+            archive: Array.isArray(parsed.archive) ? parsed.archive : []
+          };
+        } catch (e) {
+          console.warn("저장된 상태 복원 중 오류 발생:", e);
+        }
+      }
+
+      document.getElementById("gemini-api-key").value = state.apiKey || "";
+      document.getElementById("gsheet-url").value = state.gsheetUrl || "";
+      document.getElementById("gemini-model").value = state.modelName || DEFAULT_MODEL;
+      document.getElementById("second-bass-toggle").checked = Boolean(state.secondBass);
+
+      updateApiBadge();
+      renderGearSummary();
+      setInstrument(state.instrument || "elec", true);
+      setViewMode(state.viewMode || "summary", true);
+      calcCapo();
+      calcDelay();
+      updateArchiveCount();
+
+      if (state.lastMarkdown) {
+        renderMarkdown(state.lastMarkdown);
+      }
+
+      // 콘티 보관함 리스트 이벤트 위임 (XSS 안전 처리)
+      document.getElementById("archive-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-id");
+        const action = btn.getAttribute("data-action");
+        if (action === "load") loadArchiveItem(id);
+        if (action === "delete") deleteArchiveItem(id);
+      });
+
+      // ESC 키로 열린 모달 닫기
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeGearModal();
+          closeArchiveModal();
+        }
+      });
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target.id === modalId) {
+        if (modalId === "gear-modal") closeGearModal();
+        if (modalId === "archive-modal") closeArchiveModal();
+      }
+    }
+
+    function saveSettings() {
+      state.apiKey = document.getElementById("gemini-api-key").value.trim();
+      state.gsheetUrl = document.getElementById("gsheet-url").value.trim();
+      state.modelName = sanitizeModelId(document.getElementById("gemini-model").value);
+      document.getElementById("gemini-model").value = state.modelName;
+      persistState();
+      updateApiBadge();
+    }
+
+    function saveToggleState() {
+      state.secondBass = document.getElementById("second-bass-toggle").checked;
+      persistState();
+    }
+
+    function clearFileInput(inputId) {
+      const el = document.getElementById(inputId);
+      if (el) el.value = "";
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem("eb_coach_state_v1", JSON.stringify(state));
+        return true;
+      } catch (e) {
+        alert("브라우저 저장 공간(localStorage)이 가득 찼습니다. 콘티 보관함에서 오래된 기록을 삭제하거나 JSON으로 백업해 주세요.");
+        return false;
+      }
+    }
+
+    function updateApiBadge() {
+      const badge = document.getElementById("api-status-badge");
+      if (state.apiKey) {
+        badge.textContent = "API 키 입력됨";
+        badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+      } else {
+        badge.textContent = "API 키 입력 필요";
+        badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800";
+      }
+    }
+
+    function setInstrument(mode, skipPersist = false) {
+      const validMode = ["elec", "bass", "synergy"].includes(mode) ? mode : "elec";
+      state.instrument = validMode;
+
+      const tabs = {
+        elec: document.getElementById("tab-elec"),
+        bass: document.getElementById("tab-bass"),
+        synergy: document.getElementById("tab-synergy")
+      };
+      Object.values(tabs).forEach(el => {
+        el.className = "px-3.5 py-1.5 rounded-lg text-sm font-bold transition text-muted hover:text-ink";
+      });
+      if (validMode === "elec") tabs.elec.className = "px-3.5 py-1.5 rounded-lg text-sm font-bold transition bg-elec text-white shadow-sm";
+      if (validMode === "bass") tabs.bass.className = "px-3.5 py-1.5 rounded-lg text-sm font-bold transition bg-bass text-white shadow-sm";
+      if (validMode === "synergy") tabs.synergy.className = "px-3.5 py-1.5 rounded-lg text-sm font-bold transition bg-syn text-white shadow-sm";
+
+      document.getElementById("kedem6-board").classList.toggle("hidden", validMode === "bass");
+
+      if (validMode !== "synergy" && state.viewMode === "synergy" && !skipPersist) {
+        setViewMode("summary", true);
+      }
+
+      if (!skipPersist) persistState();
+    }
+
+    function setViewMode(mode, skipPersist = false) {
+      const validView = ["summary", "sections", "synergy"].includes(mode) ? mode : "summary";
+      state.viewMode = validView;
+
+      const btns = {
+        summary: document.getElementById("view-summary"),
+        sections: document.getElementById("view-sections"),
+        synergy: document.getElementById("view-synergy")
+      };
+      Object.values(btns).forEach(b => {
+        b.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-muted hover:text-ink";
+      });
+      btns[validView].className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white";
+
+      const panel = document.getElementById("result-panel");
+      panel.classList.toggle("summary-compact", validView === "summary");
+      document.getElementById("section-highlighter").classList.toggle("hidden", validView !== "sections");
+
+      if (validView !== "sections") {
+        highlightSection("ALL", true);
+      }
+
+      if (validView === "synergy" && state.instrument !== "synergy") {
+        setInstrument("synergy", true);
+      }
+
+      if (!skipPersist) persistState();
+    }
+
+    function highlightSection(secName, silent = false) {
+      const out = document.getElementById("coach-output");
+      const msgEl = document.getElementById("highlight-count-msg");
+      const buttons = document.querySelectorAll("#section-btn-group button[data-sec]");
+
+      buttons.forEach(btn => {
+        const isTarget = btn.getAttribute("data-sec") === secName;
+        btn.className = isTarget
+          ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-elec text-white shadow-sm"
+          : "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-elecSoft hover:text-elec";
+      });
+
+      out.querySelectorAll(".sec-matched").forEach(el => el.classList.remove("sec-matched"));
+
+      if (secName === "ALL" || !out.innerText.trim()) {
+        msgEl.textContent = "";
+        return;
+      }
+
+      const keywords = SECTION_KEYWORDS[secName] || [secName.toLowerCase()];
+      const candidates = out.querySelectorAll("h2, h3, li, p, tr");
+      let firstMatch = null;
+      let matchCount = 0;
+
+      candidates.forEach(el => {
+        const text = (el.textContent || "").toLowerCase();
+        const hit = keywords.some(kw => text.includes(kw));
+        if (hit) {
+          el.classList.add("sec-matched");
+          matchCount++;
+          if (!firstMatch) firstMatch = el;
+        }
+      });
+
+      if (firstMatch && !silent) {
+        msgEl.textContent = `${secName} 관련 ${matchCount}개 항목 강조됨`;
+        firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (!silent) {
+        msgEl.textContent = `'${secName}' 키워드가 포함된 문단이 없습니다.`;
+      }
+    }
+
+    function calcCapo() {
+      const shape = document.getElementById("capo-shape").value;
+      const fret = parseInt(document.getElementById("capo-fret").value, 10) || 0;
+      const idx = NOTES.indexOf(shape);
+      const realIdx = (idx + fret) % 12;
+      const realNote = NOTES[realIdx];
+
+      // 4현 베이스 스탠다드 튜닝 기준 루트 위치 계산 (4현=E[4], 3현=A[9])
+      const eStringFret = (realIdx - 4 + 12) % 12;
+      const aStringFret = (realIdx - 9 + 12) % 12;
+      const eLabel = eStringFret === 0 ? "개방(0)/12프렛" : `${eStringFret}프렛`;
+      const aLabel = aStringFret === 0 ? "개방(0)/12프렛" : `${aStringFret}프렛`;
+
+      document.getElementById("capo-real-key").textContent = realNote;
+      document.getElementById("capo-bass-note").textContent = `4현(E) ${eLabel} · 3현(A) ${aLabel}`;
+    }
+
+    function calcDelay() {
+      const bpm = parseFloat(document.getElementById("delay-bpm").value);
+      if (!bpm || bpm <= 0) return;
+      const q = 60000 / bpm;
+      const d8 = q * 0.75;
+      const e8 = q * 0.5;
+      document.getElementById("ms-quarter").textContent = `${q.toFixed(1)} ms`;
+      document.getElementById("ms-dotted8").textContent = `${d8.toFixed(1)} ms`;
+      document.getElementById("ms-eighth").textContent = `${e8.toFixed(1)} ms`;
+    }
+
+    function tapTempo() {
+      const now = Date.now();
+      tapTimes = tapTimes.filter(t => now - t < 2500);
+      tapTimes.push(now);
+      if (tapTimes.length >= 2) {
+        let sum = 0;
+        for (let i = 1; i < tapTimes.length; i++) sum += tapTimes[i] - tapTimes[i - 1];
+        const avgMs = sum / (tapTimes.length - 1);
+        const bpm = Math.min(260, Math.max(30, Math.round(60000 / avgMs)));
+        document.getElementById("delay-bpm").value = bpm;
+        calcDelay();
+      }
+    }
+
+    function renderGearSummary() {
+      document.getElementById("summary-elec-chain").textContent =
+        `${state.gear.guitar1} / ${state.gear.guitar2} → ${state.gear.elecChain}`;
+      document.getElementById("summary-bass-chain").textContent =
+        `${state.gear.bassMain} → ${state.gear.bassChain}`;
+    }
+
+    function openGearModal() {
+      document.getElementById("gear-guitar-1").value = state.gear.guitar1;
+      document.getElementById("gear-guitar-2").value = state.gear.guitar2;
+      document.getElementById("gear-elec-chain").value = state.gear.elecChain;
+      document.getElementById("gear-bass-main").value = state.gear.bassMain;
+      document.getElementById("gear-bass-chain").value = state.gear.bassChain;
+      const modal = document.getElementById("gear-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeGearModal() {
+      const modal = document.getElementById("gear-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveGearFromModal() {
+      state.gear = {
+        guitar1: document.getElementById("gear-guitar-1").value.trim() || DEFAULT_GEAR.guitar1,
+        guitar2: document.getElementById("gear-guitar-2").value.trim() || DEFAULT_GEAR.guitar2,
+        elecChain: document.getElementById("gear-elec-chain").value.trim() || DEFAULT_GEAR.elecChain,
+        bassMain: document.getElementById("gear-bass-main").value.trim() || DEFAULT_GEAR.bassMain,
+        bassChain: document.getElementById("gear-bass-chain").value.trim() || DEFAULT_GEAR.bassChain
+      };
+      persistState();
+      renderGearSummary();
+      closeGearModal();
+    }
+
+    // 모달 입력창에만 기본값을 채우며, 취소 시 기존 저장 상태를 침범하지 않음
+    function resetDefaultGear() {
+      document.getElementById("gear-guitar-1").value = DEFAULT_GEAR.guitar1;
+      document.getElementById("gear-guitar-2").value = DEFAULT_GEAR.guitar2;
+      document.getElementById("gear-elec-chain").value = DEFAULT_GEAR.elecChain;
+      document.getElementById("gear-bass-main").value = DEFAULT_GEAR.bassMain;
+      document.getElementById("gear-bass-chain").value = DEFAULT_GEAR.bassChain;
+    }
+
+    function normalizeYoutubeUrl(rawUrl) {
+      if (!rawUrl) return null;
+      try {
+        const u = new URL(rawUrl);
+        const host = u.hostname.replace(/^www\./i, "").toLowerCase();
+        let videoId = "";
+        if (host === "youtu.be") {
+          videoId = u.pathname.slice(1).split("/")[0];
+        } else if (host === "youtube.com" || host === "m.youtube.com") {
+          if (u.pathname === "/watch") {
+            videoId = u.searchParams.get("v") || "";
+          } else if (u.pathname.startsWith("/shorts/") || u.pathname.startsWith("/live/")) {
+            videoId = u.pathname.split("/")[2] || "";
+          }
+        }
+        if (!videoId) return null;
+        return `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function guessMimeType(file) {
+      if (file.type && file.type !== "application/octet-stream") return file.type;
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      const map = {
+        mp3: "audio/mp3",
+        wav: "audio/wav",
+        m4a: "audio/mp4",
+        aac: "audio/aac",
+        flac: "audio/flac",
+        ogg: "audio/ogg",
+        pdf: "application/pdf",
+        png: "image/png",
+        jpg: "image/jpeg",
+        jpeg: "image/jpeg",
+        webp: "image/webp"
+      };
+      return map[ext] || "";
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const MAX_BYTES = 15 * 1024 * 1024; // 15MB 제한 (Base64 인코딩 시 약 20MB 한도 보호)
+        if (file.size > MAX_BYTES) {
+          reject(new Error(`'${file.name}' 파일 크기가 15MB를 초과합니다. 압축된 MP3나 이미지를 업로드해 주세요.`));
+          return;
+        }
+        const mimeType = guessMimeType(file);
+        if (!mimeType) {
+          reject(new Error(`지원하지 않는 파일 형식입니다: ${file.name}`));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = String(reader.result || "").split(",")[1];
+          if (!base64) {
+            reject(new Error(`'${file.name}' 파일을 읽을 수 없습니다.`));
+            return;
+          }
+          resolve({ mimeType, data: base64 });
+        };
+        reader.onerror = () => reject(new Error(`'${file.name}' 파일 읽기 중 오류가 발생했습니다.`));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function runCoaching() {
+      const apiKey = document.getElementById("gemini-api-key").value.trim() || state.apiKey;
+      if (!apiKey) {
+        alert("먼저 좌측 상단에 Gemini API Key를 입력해 주세요!");
+        document.getElementById("gemini-api-key").focus();
+        return;
+      }
+
+      const modelId = sanitizeModelId(document.getElementById("gemini-model").value || state.modelName);
+      document.getElementById("gemini-model").value = modelId;
+      state.apiKey = apiKey;
+      state.modelName = modelId;
+      persistState();
+      updateApiBadge();
+
+      const songTitle = document.getElementById("song-title").value.trim();
+      const rawYtUrl = document.getElementById("youtube-url").value.trim();
+      const notes = document.getElementById("extra-notes").value.trim();
+      const secondBassOn = document.getElementById("second-bass-toggle").checked;
+      const bpmVal = document.getElementById("delay-bpm").value;
+      const audioFile = document.getElementById("audio-file").files[0];
+      const sheetFile = document.getElementById("sheet-file").files[0];
+
+      let validYtUrl = null;
+      if (rawYtUrl) {
+        validYtUrl = normalizeYoutubeUrl(rawYtUrl);
+        if (!validYtUrl) {
+          alert("올바른 YouTube 영상 링크 형식이 아닙니다. (예: https://www.youtube.com/watch?v=... 또는 https://youtu.be/...)");
+          return;
+        }
+      }
+
+      if (!songTitle && !validYtUrl && !audioFile && !sheetFile && !notes) {
+        alert("곡 제목, YouTube 링크, 음원/악보 파일 중 최소 한 가지 정보를 입력해 주세요.");
+        return;
+      }
+
+      if (audioFile && sheetFile && (audioFile.size + sheetFile.size > 16 * 1024 * 1024)) {
+        alert("음원과 악보 파일의 합산 용량이 16MB를 초과합니다. 음원을 MP3로 줄여서 다시 시도해 주세요.");
+        return;
+      }
+
+      const btn = document.getElementById("analyze-btn");
+      const status = document.getElementById("loading-status");
+      btn.disabled = true;
+      status.classList.remove("hidden");
+      status.textContent = `${modelId} 모델로 멀티모달 자료와 시그널 체인을 분석 중입니다... (약 10~30초 소요)`;
+
+      try {
+        const parts = [];
+        const instLabel = state.instrument === "elec"
+          ? "일렉기타"
+          : (state.instrument === "bass" ? "베이스기타" : "일렉기타 + 베이스기타 합주 시너지");
+
+        const promptText = `
+[요청 악기/모드]: ${instLabel}
+[뷰 모드]: ${state.viewMode}
+[기준 BPM(사용자 입력/참고)]: ${bpmVal} BPM
+[곡 제목/아티스트]: ${songTitle || "첨부 자료 기반 분석"}
+[YouTube 링크]: ${validYtUrl || "없음"}
+[세컨드 베이스 추천 옵션]: ${secondBassOn ? "ON (곡에 어울리는 두 번째 베이스 추천 포함)" : "OFF (머스탱 베이스 세팅에 집중)"}
+
+[일렉기타 장비 정보]
+- 기타 1: ${state.gear.guitar1}
+- 기타 2: ${state.gear.guitar2}
+- 현재 시그널 체인: ${state.gear.elecChain}
+
+[베이스기타 장비 정보]
+- 보유 베이스: ${state.gear.bassMain}
+- 현재 시그널 체인: ${state.gear.bassChain}
+
+[추가 메모 및 카피 요청]:
+${notes || "6단계 전 항목을 실전 연주 위주로 꼼꼼히 작성해 주세요."}
+`.trim();
+
+        parts.push({ text: promptText });
+
+        if (validYtUrl) {
+          parts.push({
+            fileData: { mimeType: "video/mp4", fileUri: validYtUrl }
+          });
+        }
+        if (audioFile) {
+          const b64Audio = await fileToBase64(audioFile);
+          parts.push({ inlineData: b64Audio });
+        }
+        if (sheetFile) {
+          const b64Sheet = await fileToBase64(sheetFile);
+          parts.push({ inlineData: b64Sheet });
+        }
+
+        const resp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+              contents: [{ role: "user", parts }]
+            })
+          }
+        );
+
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error?.message || `Gemini API 오류 (${resp.status})`);
+        }
+
+        const md = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n") || "응답이 비어 있습니다.";
+        state.lastMarkdown = md;
+        persistState();
+        renderMarkdown(md);
+      } catch (err) {
+        alert("분석 오류: " + err.message);
+      } finally {
+        btn.disabled = false;
+        status.classList.add("hidden");
+      }
+    }
+
+    function updateKedemBoardFromMarkdown(md) {
+      const match = md.match(/KEDEM6_MAP:\s*(.+)/i);
+      if (!match) {
+        DEFAULT_KEDEM6.forEach((label, i) => {
+          const el = document.getElementById(`kedem-sw-${i + 1}`);
+          if (el) el.textContent = label;
+        });
+        return;
+      }
+      const mapLine = match[1];
+      for (let i = 1; i <= 6; i++) {
+        const swMatch = mapLine.match(new RegExp(`SW\\s*${i}\\s*[:=]\\s*([^|\\n]+)`, "i"));
+        const el = document.getElementById(`kedem-sw-${i}`);
+        if (el) {
+          el.textContent = swMatch ? swMatch[1].replace(/\*+/g, "").trim() : DEFAULT_KEDEM6[i - 1];
+        }
+      }
+    }
+
+    function renderMarkdown(md) {
+      document.getElementById("empty-state").classList.add("hidden");
+      const out = document.getElementById("coach-output");
+      out.classList.remove("hidden");
+
+      // 화면 출력 시 파싱용 KEDEM6_MAP 원본 라인은 숨김 처리
+      const displayMd = String(md || "").replace(/^[ \t*-]*KEDEM6_MAP:.*$/gim, "");
+      const rawHtml = typeof marked !== "undefined" ? marked.parse(displayMd) : `<pre>${escapeHtml(displayMd)}</pre>`;
+      out.innerHTML = typeof DOMPurify !== "undefined" ? DOMPurify.sanitize(rawHtml) : rawHtml;
+
+      updateKedemBoardFromMarkdown(md);
+      highlightSection("ALL", true);
+    }
+
+    function updateArchiveCount() {
+      document.getElementById("archive-count").textContent = state.archive.length;
+    }
+
+    async function saveToArchive() {
+      const md = state.lastMarkdown;
+      if (!md) {
+        alert("저장할 코칭 결과가 아직 없습니다.");
+        return;
+      }
+      const item = {
+        id: Date.now().toString(),
+        date: new Date().toISOString().slice(0, 10),
+        setlist: document.getElementById("setlist-name").value.trim() || "일반 연습",
+        title: document.getElementById("song-title").value.trim() || "제목 미입력 곡",
+        instrument: state.instrument,
+        bpm: document.getElementById("delay-bpm").value,
+        markdown: md
+      };
+
+      state.archive.unshift(item);
+      if (!persistState()) {
+        state.archive.shift();
+        return;
+      }
+      updateArchiveCount();
+
+      const sheetUrl = document.getElementById("gsheet-url").value.trim() || state.gsheetUrl;
+      if (sheetUrl) {
+        try {
+          const res = await fetch(sheetUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "save", item })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const result = await res.json().catch(() => null);
+          if (result && result.ok === false) {
+            throw new Error(result.error || "Apps Script 오류");
+          }
+          alert("내 기기 보관함 및 구글 시트에 모두 저장되었습니다!");
+          return;
+        } catch (e) {
+          alert("내 기기 콘티 보관함에는 저장되었으나, 구글 시트 동기화에 실패했습니다. 웹앱 URL과 배포 권한(모든 사용자)을 확인해 주세요.");
+          return;
+        }
+      }
+      alert("내 기기 콘티 보관함에 저장되었습니다!");
+    }
+
+    async function syncFromGoogleSheet() {
+      const sheetUrl = document.getElementById("gsheet-url").value.trim() || state.gsheetUrl;
+      if (!sheetUrl) {
+        alert("구글 시트 웹앱 URL을 먼저 입력해 주세요.");
+        return;
+      }
+      try {
+        const sep = sheetUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${sheetUrl}${sep}action=list`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+        if (rows && !Array.isArray(rows) && rows.ok === false) {
+          throw new Error(rows.error || "시트 조회 실패");
+        }
+        if (Array.isArray(rows) && rows.length) {
+          const existingIds = new Set(state.archive.map(x => String(x.id)));
+          let added = 0;
+          rows.forEach(r => {
+            if (r && r.id && !existingIds.has(String(r.id))) {
+              state.archive.unshift({
+                id: String(r.id),
+                date: String(r.date || ""),
+                setlist: String(r.setlist || "일반 연습"),
+                title: String(r.title || "제목 미입력 곡"),
+                instrument: String(r.instrument || "elec"),
+                bpm: String(r.bpm || "120"),
+                markdown: String(r.markdown || "")
+              });
+              added++;
+            }
+          });
+          persistState();
+          updateArchiveCount();
+          renderArchiveList();
+          alert(`구글 시트 동기화 완료! 새로 추가된 기록: ${added}건`);
+        } else {
+          alert("구글 시트에 저장된 기록이 없습니다.");
+        }
+      } catch (e) {
+        alert("구글 시트 불러오기 실패: Apps Script 배포 권한('모든 사용자' 접근 허용)과 URL을 확인해 주세요.");
+      }
+    }
+
+    function openArchiveModal() {
+      renderArchiveList();
+      const modal = document.getElementById("archive-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeArchiveModal() {
+      const modal = document.getElementById("archive-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function getInstrumentBadge(inst) {
+      if (inst === "bass") return { label: "베이스", cls: "bg-bassSoft text-bass border-teal-200" };
+      if (inst === "synergy") return { label: "합주 시너지", cls: "bg-synSoft text-syn border-violet-200" };
+      return { label: "일렉기타", cls: "bg-elecSoft text-elec border-blue-200" };
+    }
+
+    function renderArchiveList() {
+      const q = (document.getElementById("archive-search").value || "").toLowerCase();
+      const listEl = document.getElementById("archive-list");
+      const filtered = state.archive.filter(x =>
+        (x.title || "").toLowerCase().includes(q) ||
+        (x.setlist || "").toLowerCase().includes(q) ||
+        (x.instrument || "").toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<p class="text-sm text-muted text-center py-8">저장된 콘티 기록이 없습니다.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const badge = getInstrumentBadge(item.instrument);
+        return `
+          <div class="border border-line rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-white border border-line">${escapeHtml(item.date)}</span>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
+                <span class="text-xs font-bold text-elec">${escapeHtml(item.setlist)}</span>
+                <span class="text-xs font-bold text-muted">· ${escapeHtml(item.bpm || "-")} BPM</span>
+              </div>
+              <h4 class="text-sm font-extrabold text-ink mt-1">${escapeHtml(item.title)}</h4>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-action="load" data-id="${escapeHtml(item.id)}" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-elec text-white hover:bg-blue-700">불러오기</button>
+              <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100">삭제</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function loadArchiveItem(id) {
+      const found = state.archive.find(x => String(x.id) === String(id));
+      if (!found) return;
+
+      state.lastMarkdown = found.markdown || "";
+      document.getElementById("setlist-name").value = found.setlist || "";
+      document.getElementById("song-title").value = found.title || "";
+
+      if (found.bpm) {
+        document.getElementById("delay-bpm").value = found.bpm;
+        calcDelay();
+      }
+      if (found.instrument) {
+        setInstrument(found.instrument, true);
+      }
+
+      persistState();
+      renderMarkdown(state.lastMarkdown);
+      closeArchiveModal();
+    }
+
+    function deleteArchiveItem(id) {
+      if (!confirm("선택한 콘티 기록을 보관함에서 삭제할까요?")) return;
+      state.archive = state.archive.filter(x => String(x.id) !== String(id));
+      persistState();
+      updateArchiveCount();
+      renderArchiveList();
+    }
+
+    function exportArchiveJson() {
+      const blob = new Blob([JSON.stringify(state.archive, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `eb_setlist_archive_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    init();
+  </script>
+</body>
+</html>
