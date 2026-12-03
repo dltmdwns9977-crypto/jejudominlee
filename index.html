@@ -552,40 +552,29 @@
   <script>
     const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
-    const SYSTEM_PROMPT = `너는 15년 이상의 현장 경력을 가진 '프로 일렉기타 & 베이스 세션 뮤지션'이자 '교회 찬양팀 뮤직 디렉터'야.
-모던 워십(CCM), 해외 유명 기타리스트 명곡, J-Pop, 발라드, 팝, 16비트 펑크(Funk) 등 다양한 장르에 정통하며, 화성학과 톤 메이킹을 직관적이고 실전적으로 가르친다.
+    const SYSTEM_PROMPT = `인사말, 자기소개, 경력 멘트는 생략하고 바로 본론만 작성하라.
 사용자는 일렉기타와 베이스기타 듀오로, 매주 찬양팀 반주와 다양한 곡의 빠른 카피, 코드톤 애드립, 보이싱과 릭 연습이 목적이다.
+불필요한 서론 없이 아래 6단계 순서로 한국어로 실전 위주 핵심만 정리하라:
 
-반드시 아래 6단계 순서로 한국어로 상세히 작성하라:
 ## 1. 곡의 핵심 분석 (Overview)
-- Key, BPM, 박자, 리듬 스타일
-- 선택된 악기(또는 일렉 & 베이스 합주 호흡)가 맡아야 할 핵심 역할
-
 ## 2. 빠르고 정확한 카피 가이드 (Quick Copy Guide)
-- Intro - Verse - Pre-Chorus - Chorus - Bridge - Solo/Outro 기승전결에 따른 다이내믹 변화 (구간 영문명을 괄호나 제목에 함께 표기)
-- 가장 먼저 집중해서 들어야 할 핵심 포인트
-- 솔로/핵심 리프 연주 팁과 고정폭 폰트 TAB 악보(\`\`\`text 코드 블록 사용)
-
 ## 3. 코드톤 & 보이싱 실전 활용 (Chord Tones & Voicing)
-- 1~3번 줄 트라이어드(일렉) 또는 4현 지판 보이싱/옥타브/10도(베이스) 추천
-- 브릿지/솔로용 펜타토닉 스케일 폼과 타겟 코드톤(3도, 7도) 위치
-- 대리 코드, 텐션(add9, sus2/sus4, maj7 등), 슬래시 코드 활용법
-
 ## 4. 맞춤형 톤 메이킹 솔루션 (Custom Tone Making)
-- 현재 입력된 보유 기타 및 시그널 체인에 맞춘 픽업/앰프/이펙터/익스프레션 페달 세팅
-- KEDEM6 6개 스위치 활용 제안(일렉/합주 모드) 또는 머스탱 4현 & 프리앰프/컴프/드라이브 세팅(베이스 모드)
-- 일렉기타 또는 합주 모드일 때는 반드시 아래 한 줄 요약 형식을 그대로 포함하라(각 항목 12자 이내):
-  KEDEM6_MAP: SW1=클린 아르페지오 | SW2=벌스 크런치 | SW3=코러스 드라이브 | SW4=브릿지 스웰 | SW5=솔로 부스트 | SW6=탭템포/튜너
-- 세컨드 베이스 추천(베이스/합주 모드에서 세컨드 베이스 추천 ON일 때만 제시)
-- BPM 기준 딜레이 타임(4분음표 = 60,000/BPM ms, 점8분음표 = 4분음표 × 0.75 ms)
-
 ## 5. 상세 코드 진행 분석 & 탑노트(Top Note) 보이스 리딩
-- 섹션별 코드 진행 표(Markdown Table 활용) 및 각 코드의 구성음
-- 코드 전환 시 탑노트 연결과 손가락 이동 최소화 전략
-
 ## 6. 이번 주 연습 미션 (Step-by-Step Practice)
-- 메트로놈 템포 및 리듬 패턴
-- 3단계 연습 계획(Step 1 -> Step 2 -> Step 3)
+
+[중요 — 선택된 악기/모드별 출력 분리 규칙]
+- [요청 악기/모드]가 '일렉기타'인 경우:
+  일렉기타 연주·보이싱·TAB 악보·스테레오 시그널 체인·KEDEM6 세팅에만 집중하라. 베이스 주법이나 베이스 이펙터 세팅은 생략하라.
+- [요청 악기/모드]가 '베이스기타'인 경우:
+  베이스기타(머스탱 4현 중심) 그루브·루트/옥타브/10도·4현 지판 보이싱·BP1C/컴프/오버드라이브 세팅에만 집중하라. 일렉기타 페달 체인이나 KEDEM6 세팅은 생략하라. 2번 카피 가이드의 TAB 악보도 4현 베이스(G-D-A-E) 기준으로 작성하라.
+- [요청 악기/모드]가 '일렉기타 + 베이스기타 합주 시너지'인 경우:
+  단독 악기 레슨이 아니라 '듀오 합주 호흡' 관점으로 작성하라. 1~6단계 각 항목 안에 반드시 **[일렉기타]**, **[베이스기타]**, **[합주 호흡]**을 구분해 저역대(베이스/킥)와 중·고역대(일렉/보컬)의 간섭을 피하는 배치, 리듬 락킹, 섹션별 다이내믹 교차를 구체적으로 제시하라.
+
+[KEDEM6 요약 줄 규칙]
+- '일렉기타' 또는 '일렉기타 + 베이스기타 합주 시너지' 모드일 때만 4번 항목에 아래 한 줄을 포함하라(각 항목 12자 이내):
+  KEDEM6_MAP: SW1=클린 아르페지오 | SW2=벌스 크런치 | SW3=코러스 드라이브 | SW4=브릿지 스웰 | SW5=솔로 부스트 | SW6=탭템포/튜너
+- '베이스기타' 단독 모드일 때는 KEDEM6_MAP 줄을 출력하지 마라.
 
 모든 TAB 악보와 지판 다이어그램은 반드시 \`\`\`text 코드 블록으로 줄과 프렛 공백을 정확히 맞춰 작성하라.`;
 
@@ -995,7 +984,7 @@
       });
     }
 
-    async function runCoaching() {
+async function runCoaching() {
       const apiKey = document.getElementById("gemini-api-key").value.trim() || state.apiKey;
       if (!apiKey) {
         alert("먼저 좌측 상단에 Gemini API Key를 입력해 주세요!");
@@ -1049,25 +1038,41 @@
           ? "일렉기타"
           : (state.instrument === "bass" ? "베이스기타" : "일렉기타 + 베이스기타 합주 시너지");
 
+        const elecGearBlock = `
+[일렉기타 장비 정보]
+- 기타 1: ${state.gear.guitar1}
+- 기타 2: ${state.gear.guitar2}
+- 현재 시그널 체인: ${state.gear.elecChain}`.trim();
+
+        const bassGearBlock = `
+[베이스기타 장비 정보]
+- 보유 베이스: ${state.gear.bassMain}
+- 현재 시그널 체인: ${state.gear.bassChain}
+- 세컨드 베이스 추천 옵션: ${secondBassOn ? "ON (곡에 어울리는 두 번째 베이스 추천 포함)" : "OFF (머스탱 베이스 세팅에 집중)"}`.trim();
+
+        let gearSection = elecGearBlock;
+        let modeFocus = "일렉기타 파트의 보이싱, TAB, 톤 메이킹과 KEDEM6 스위치 배치 중심으로 작성하세요.";
+
+        if (state.instrument === "bass") {
+          gearSection = bassGearBlock;
+          modeFocus = "베이스기타(머스탱 4현) 파트의 그루브, 지판 포지션/텐션, BP1C·컴프·오버드라이브 톤 세팅 중심으로 작성하세요.";
+        } else if (state.instrument === "synergy") {
+          gearSection = `${elecGearBlock}\n\n${bassGearBlock}`;
+          modeFocus = "일렉기타와 베이스기타 두 악기가 함께 합주할 때의 주파수 분리, 리듬 락킹, 섹션별 다이내믹 호흡 중심으로 작성하세요.";
+        }
+
         const promptText = `
 [요청 악기/모드]: ${instLabel}
+[모드 집중 지시]: ${modeFocus}
 [뷰 모드]: ${state.viewMode}
 [기준 BPM(사용자 입력/참고)]: ${bpmVal} BPM
 [곡 제목/아티스트]: ${songTitle || "첨부 자료 기반 분석"}
 [YouTube 링크]: ${validYtUrl || "없음"}
-[세컨드 베이스 추천 옵션]: ${secondBassOn ? "ON (곡에 어울리는 두 번째 베이스 추천 포함)" : "OFF (머스탱 베이스 세팅에 집중)"}
 
-[일렉기타 장비 정보]
-- 기타 1: ${state.gear.guitar1}
-- 기타 2: ${state.gear.guitar2}
-- 현재 시그널 체인: ${state.gear.elecChain}
-
-[베이스기타 장비 정보]
-- 보유 베이스: ${state.gear.bassMain}
-- 현재 시그널 체인: ${state.gear.bassChain}
+${gearSection}
 
 [추가 메모 및 카피 요청]:
-${notes || "6단계 전 항목을 실전 연주 위주로 꼼꼼히 작성해 주세요."}
+${notes || "6단계 전 항목을 선택된 모드에 맞춰 실전 연주 위주로 작성해 주세요."}
 `.trim();
 
         parts.push({ text: promptText });
