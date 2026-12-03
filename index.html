@@ -75,30 +75,33 @@
       color: #0F172A;
     }
     .coach-content h3 {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin-top: 1.1rem;
-      margin-bottom: 0.4rem;
-      color: #1E293B;
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-top: 1rem;
+      margin-bottom: 0.45rem;
+      padding: 0.35rem 0.65rem;
+      background-color: #F8FAFC;
+      border-radius: 0.5rem;
+      color: #0F172A;
     }
     /* Tailwind Preflight로 초기화된 목록 및 표 스타일 복원 */
     .coach-content ul {
       list-style-type: disc;
       padding-left: 1.35rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
     .coach-content ol {
       list-style-type: decimal;
       padding-left: 1.35rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
     .coach-content li {
-      margin-bottom: 0.35rem;
-      line-height: 1.55;
+      margin-bottom: 0.45rem;
+      line-height: 1.62;
     }
     .coach-content p {
       margin-bottom: 0.75rem;
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .coach-content blockquote {
       border-left: 4px solid #2563EB;
@@ -114,33 +117,150 @@
       margin: 1.25rem 0;
     }
     .coach-content table {
+      display: block;
       width: 100%;
+      overflow-x: auto;
       border-collapse: collapse;
-      margin: 0.75rem 0 1.25rem 0;
-      font-size: 0.875rem;
+      margin: 0.75rem 0 1rem 0;
+      font-size: 0.85rem;
+      border-radius: 0.65rem;
+      border: 1px solid #CBD5E1;
     }
     .coach-content th,
     .coach-content td {
-      border: 1px solid #CBD5E1;
-      padding: 0.5rem 0.75rem;
+      border: 1px solid #E2E8F0;
+      padding: 0.55rem 0.7rem;
       text-align: left;
       vertical-align: top;
+      line-height: 1.5;
+      white-space: nowrap;
     }
     .coach-content th {
       background-color: #F1F5F9;
-      font-weight: 700;
+      font-weight: 800;
       color: #0F172A;
     }
 
+    /* 코칭 & 톤 메이킹 결과 가독성 강화 UI */
+    .coach-structured {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .coach-section-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #2563EB;
+      border-radius: 1rem;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .coach-section-card[data-step="1"] { border-left-color: #0284C7; }
+    .coach-section-card[data-step="2"] { border-left-color: #2563EB; }
+    .coach-section-card[data-step="3"] { border-left-color: #0D9488; }
+    .coach-section-card[data-step="4"] {
+      border-left-color: #7C3AED;
+      background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 48%);
+    }
+    .coach-section-card[data-step="5"] { border-left-color: #D97706; }
+    .coach-section-card[data-step="6"] { border-left-color: #16A34A; }
+
+    .coach-section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .coach-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      flex-shrink: 0;
+    }
+    .coach-section-card[data-step="4"] .coach-step-badge {
+      background-color: #EDE9FE;
+      color: #6D28D9;
+    }
+    .coach-section-card[data-step="3"] .coach-step-badge {
+      background-color: #CCFBF1;
+      color: #0F766E;
+    }
+    .coach-section-card[data-step="6"] .coach-step-badge {
+      background-color: #DCFCE7;
+      color: #15803D;
+    }
+    .coach-section-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+    }
+    .coach-section-body > :last-child {
+      margin-bottom: 0 !important;
+    }
+
+    /* TAB / 지판 코드 블록 래퍼 및 복사 버튼 */
+    .tab-block-wrap {
+      border: 1px solid #CBD5E1;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      margin: 0.85rem 0 1.15rem 0;
+      background-color: #F8FAFC;
+    }
+    .tab-block-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0.75rem;
+      background-color: #E2E8F0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #334155;
+    }
+    .tab-copy-btn {
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.4rem;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid #CBD5E1;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-copy-btn:hover {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+    }
+    .tab-block-wrap pre {
+      margin: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background-color: #0F172A !important;
+      color: #F8FAFC !important;
+      padding: 0.9rem 1rem !important;
+      font-size: 0.84rem !important;
+      line-height: 1.4 !important;
+    }
+
     /* 1페이지 요약 보드 모드 */
-    .summary-compact .coach-content h2 {
-      font-size: 1.05rem;
-      margin-top: 1rem;
+    .summary-compact .coach-section-card {
+      padding: 0.95rem 1.1rem;
     }
     .summary-compact .coach-content p,
     .summary-compact .coach-content li {
       font-size: 0.92rem;
-      line-height: 1.45;
+      line-height: 1.52;
     }
 
     /* 구간별 하이라이트 강조 스타일 */
@@ -181,6 +301,9 @@
       #result-panel {
         border: none !important;
         padding: 0 !important;
+      }
+      .tab-copy-btn {
+        display: none !important;
       }
       .coach-content pre {
         white-space: pre-wrap !important;
@@ -364,7 +487,7 @@
         </div>
 
         <button id="analyze-btn" type="button" onclick="runCoaching()" class="w-full py-3 rounded-xl font-extrabold text-white bg-elec hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed shadow-sm transition flex items-center justify-center gap-2">
-          <span>✨ 맞춤형 코칭 &amp; 톤 메이킹 생성하기</span>
+          <span>✨ 일렉기타 맞춤형 코칭 &amp; 톤 메이킹 생성하기</span>
         </button>
         <p id="loading-status" class="text-xs text-center font-semibold text-muted hidden"></p>
       </div>
@@ -764,7 +887,6 @@
 
       document.getElementById("kedem6-board").classList.toggle("hidden", validMode === "bass");
 
-      // 선택한 악기 모드에 맞춰 생성 버튼 텍스트 업데이트
       const analyzeBtn = document.getElementById("analyze-btn");
       if (analyzeBtn) {
         const btnLabels = {
@@ -860,7 +982,6 @@
       const realIdx = (idx + fret) % 12;
       const realNote = NOTES[realIdx];
 
-      // 4현 베이스 스탠다드 튜닝 기준 루트 위치 계산 (4현=E[4], 3현=A[9])
       const eStringFret = (realIdx - 4 + 12) % 12;
       const aStringFret = (realIdx - 9 + 12) % 12;
       const eLabel = eStringFret === 0 ? "개방(0)/12프렛" : `${eStringFret}프렛`;
@@ -932,7 +1053,6 @@
       closeGearModal();
     }
 
-    // 모달 입력창에만 기본값을 채우며, 취소 시 기존 저장 상태를 침범하지 않음
     function resetDefaultGear() {
       document.getElementById("gear-guitar-1").value = DEFAULT_GEAR.guitar1;
       document.getElementById("gear-guitar-2").value = DEFAULT_GEAR.guitar2;
@@ -984,7 +1104,7 @@
 
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
-        const MAX_BYTES = 15 * 1024 * 1024; // 15MB 제한 (Base64 인코딩 시 약 20MB 한도 보호)
+        const MAX_BYTES = 15 * 1024 * 1024;
         if (file.size > MAX_BYTES) {
           reject(new Error(`'${file.name}' 파일 크기가 15MB를 초과합니다. 압축된 MP3나 이미지를 업로드해 주세요.`));
           return;
@@ -1008,7 +1128,7 @@
       });
     }
 
-async function runCoaching() {
+    async function runCoaching() {
       const apiKey = document.getElementById("gemini-api-key").value.trim() || state.apiKey;
       if (!apiKey) {
         alert("먼저 좌측 상단에 Gemini API Key를 입력해 주세요!");
@@ -1166,16 +1286,123 @@ ${notes || "6단계 전 항목을 선택된 모드에 맞춰 실전 연주 위�
       }
     }
 
+    function enhanceCoachBlocks(container) {
+      container.querySelectorAll("pre").forEach((preEl) => {
+        if (preEl.closest(".tab-block-wrap")) return;
+        const wrap = document.createElement("div");
+        wrap.className = "tab-block-wrap";
+
+        const bar = document.createElement("div");
+        bar.className = "tab-block-bar";
+
+        const label = document.createElement("span");
+        label.className = "tab-mono";
+        label.textContent = "TAB / VOICING / DIAGRAM";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "tab-copy-btn";
+        copyBtn.textContent = "복사";
+        copyBtn.addEventListener("click", async () => {
+          const textToCopy = preEl.innerText || preEl.textContent || "";
+          try {
+            await navigator.clipboard.writeText(textToCopy);
+            copyBtn.textContent = "복사됨!";
+            setTimeout(() => { copyBtn.textContent = "복사"; }, 1400);
+          } catch (e) {
+            copyBtn.textContent = "복사 실패";
+            setTimeout(() => { copyBtn.textContent = "복사"; }, 1400);
+          }
+        });
+
+        bar.appendChild(label);
+        bar.appendChild(copyBtn);
+        preEl.parentNode.insertBefore(wrap, preEl);
+        wrap.appendChild(bar);
+        wrap.appendChild(preEl);
+      });
+
+      const children = Array.from(container.children);
+      const h2List = children.filter((el) => el.tagName === "H2");
+      if (h2List.length < 2) {
+        container.classList.remove("coach-structured");
+        return;
+      }
+
+      container.classList.add("coach-structured");
+      const wrapper = document.createElement("div");
+      wrapper.className = "coach-structured";
+
+      let currentCard = null;
+      let currentBody = null;
+      let stepCounter = 0;
+      const introNodes = [];
+      let seenFirstH2 = false;
+
+      children.forEach((node) => {
+        if (!seenFirstH2 && node.tagName !== "H2") {
+          introNodes.push(node);
+          return;
+        }
+        if (node.tagName === "H2") {
+          seenFirstH2 = true;
+          stepCounter += 1;
+          const stepNumMatch = (node.textContent || "").match(/^\s*(\d+)\./);
+          const stepNum = stepNumMatch ? stepNumMatch[1] : String(stepCounter);
+
+          currentCard = document.createElement("article");
+          currentCard.className = "coach-section-card";
+          currentCard.setAttribute("data-step", stepNum);
+
+          const header = document.createElement("div");
+          header.className = "coach-section-header";
+
+          const badge = document.createElement("span");
+          badge.className = "coach-step-badge";
+          badge.textContent = `STEP ${stepNum}`;
+
+          const titleEl = document.createElement("h2");
+          titleEl.className = "coach-section-title";
+          titleEl.innerHTML = node.innerHTML;
+
+          header.appendChild(badge);
+          header.appendChild(titleEl);
+
+          currentBody = document.createElement("div");
+          currentBody.className = "coach-section-body";
+
+          currentCard.appendChild(header);
+          currentCard.appendChild(currentBody);
+          wrapper.appendChild(currentCard);
+        } else if (currentBody) {
+          currentBody.appendChild(node);
+        }
+      });
+
+      container.innerHTML = "";
+      if (introNodes.length > 0) {
+        const introBox = document.createElement("div");
+        introBox.className = "coach-section-card";
+        introBox.setAttribute("data-step", "0");
+        const introBody = document.createElement("div");
+        introBody.className = "coach-section-body";
+        introNodes.forEach((n) => introBody.appendChild(n));
+        introBox.appendChild(introBody);
+        container.appendChild(introBox);
+      }
+      Array.from(wrapper.children).forEach((card) => container.appendChild(card));
+    }
+
     function renderMarkdown(md) {
       document.getElementById("empty-state").classList.add("hidden");
       const out = document.getElementById("coach-output");
       out.classList.remove("hidden");
 
-      // 화면 출력 시 파싱용 KEDEM6_MAP 원본 라인은 숨김 처리
       const displayMd = String(md || "").replace(/^[ \t*-]*KEDEM6_MAP:.*$/gim, "");
       const rawHtml = typeof marked !== "undefined" ? marked.parse(displayMd) : `<pre>${escapeHtml(displayMd)}</pre>`;
       out.innerHTML = typeof DOMPurify !== "undefined" ? DOMPurify.sanitize(rawHtml) : rawHtml;
 
+      enhanceCoachBlocks(out);
       updateKedemBoardFromMarkdown(md);
       highlightSection("ALL", true);
     }
